@@ -1,0 +1,58 @@
+{
+  "year": 2020,
+  "source": "https://2020.nordevcon.com",
+  "public_host": "2020.nordevcon.com",
+  "archived_at": "2026-12-17T11:39:50+00:00",
+  "pages": [
+    {
+      "path": "/",
+      "file": "index.html",
+      "bytes": 196129
+    }
+  ],
+  "failed_assets": {
+    "https://2020.nordevcon.com/static/images/hero-mobile.jpg": 500,
+    "https://2020.nordevcon.com/static/images/dinner.jpg": 500,
+    "https://api.mapbox.com/styles/v1/mapbox/dark-v10/static/pin-l-marker+E53E3E(1.299918,52.627255)/1.299918,52.627255, 15,0,45/768x440@2x?access_token=undefined": 401
+  },
+  "broken_links": {
+    "/workshops": 500,
+    "/sponsorship": 500,
+    "/code-of-conduct": 500
+  },
+  "query_links": [],
+  "forms_removed": [],
+  "scripts_removed": [
+    "/: /_next/static/chunks/polyfills-a40ef1678bae11e696dba45124eadd70.js",
+    "/: /_next/static/chunks/webpack-fb76148cfcfb42ca18eb.js",
+    "/: /_next/static/chunks/framework-2191d16384373197bc0a.js",
+    "/: /_next/static/chunks/main-fbb1114dcdb4faa3a668.js",
+    "/: /_next/static/chunks/pages/_app-6989c18e8fb0d74e6ea2.js",
+    "/: /_next/static/chunks/745-efe2e6e693468564db6d.js",
+    "/: /_next/static/chunks/pages/index-cd14d9f06744bb501818.js",
+    "/: /_next/static/W6rjgsm2MGRe_fLd-VyRq/_buildManifest.js",
+    "/: /_next/static/W6rjgsm2MGRe_fLd-VyRq/_ssgManifest.js",
+    "/404: /_next/static/chunks/polyfills-a40ef1678bae11e696dba45124eadd70.js",
+    "/404: /_next/static/chunks/webpack-fb76148cfcfb42ca18eb.js",
+    "/404: /_next/static/chunks/framework-2191d16384373197bc0a.js",
+    "/404: /_next/static/chunks/main-fbb1114dcdb4faa3a668.js",
+    "/404: /_next/static/chunks/pages/_app-6989c18e8fb0d74e6ea2.js",
+    "/404: /_next/static/chunks/pages/_error-737a04e9a0da63c9d162.js",
+    "/404: /_next/static/W6rjgsm2MGRe_fLd-VyRq/_buildManifest.js",
+    "/404: /_next/static/W6rjgsm2MGRe_fLd-VyRq/_ssgManifest.js"
+  ],
+  "modules_stripped_pages": [],
+  "missing_local_refs": {
+    "/code-of-conduct": [
+      "/index.html"
+    ],
+    "/sponsorship": [
+      "/index.html"
+    ],
+    "/workshops": [
+      "/index.html"
+    ]
+  },
+  "asset_count": 65,
+  "total_bytes": 4701941
+}

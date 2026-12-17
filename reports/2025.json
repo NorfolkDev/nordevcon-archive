@@ -1,0 +1,43 @@
+{
+  "year": 2025,
+  "source": "https://2025.nordevcon.com",
+  "public_host": "2025.nordevcon.com",
+  "archived_at": "2026-12-17T11:41:30+00:00",
+  "pages": [
+    {
+      "path": "/",
+      "file": "index.html",
+      "bytes": 560407
+    },
+    {
+      "path": "/schedule",
+      "file": "schedule.html",
+      "bytes": 130695
+    },
+    {
+      "path": "/sponsor",
+      "file": "sponsor.html",
+      "bytes": 183377
+    },
+    {
+      "path": "/volunteer",
+      "file": "volunteer.html",
+      "bytes": 157758
+    }
+  ],
+  "failed_assets": {},
+  "broken_links": {},
+  "query_links": [
+    "/ -> /schedule?share=41"
+  ],
+  "forms_removed": [],
+  "scripts_removed": [],
+  "modules_stripped_pages": [],
+  "missing_local_refs": {},
+  "fonts_restored_from_google": [
+    "Roboto",
+    "Roboto Condensed"
+  ],
+  "asset_count": 82,
+  "total_bytes": 12936113
+}

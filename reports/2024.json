@@ -1,0 +1,41 @@
+{
+  "year": 2024,
+  "source": "https://2024.nordevcon.com",
+  "public_host": "2024.nordevcon.com",
+  "archived_at": "2026-12-17T11:41:45+00:00",
+  "pages": [
+    {
+      "path": "/",
+      "file": "index.html",
+      "bytes": 541011
+    },
+    {
+      "path": "/schedule",
+      "file": "schedule.html",
+      "bytes": 114696
+    }
+  ],
+  "failed_assets": {
+    "https://cdn.sessionize.com/image/b24c-400o400o1-sKeJ4d1v77yxGCSDEmUpiU.jpg": 404
+  },
+  "broken_links": {
+    "/sponsorship": 404
+  },
+  "query_links": [
+    "/ -> /schedule?share=41"
+  ],
+  "forms_removed": [],
+  "scripts_removed": [],
+  "modules_stripped_pages": [],
+  "missing_local_refs": {
+    "/sponsorship": [
+      "/index.html"
+    ]
+  },
+  "fonts_restored_from_google": [
+    "Roboto",
+    "Roboto Condensed"
+  ],
+  "asset_count": 79,
+  "total_bytes": 12082378
+}

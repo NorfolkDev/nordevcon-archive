@@ -1,0 +1,74 @@
+{
+  "year": 2026,
+  "source": "https://2026.nordevcon.com",
+  "public_host": "2026.nordevcon.com",
+  "archived_at": "2026-12-17T11:37:29+00:00",
+  "pages": [
+    {
+      "path": "/",
+      "file": "index.html",
+      "bytes": 549883
+    },
+    {
+      "path": "/about",
+      "file": "about.html",
+      "bytes": 138979
+    },
+    {
+      "path": "/conference",
+      "file": "conference.html",
+      "bytes": 136399
+    },
+    {
+      "path": "/attend",
+      "file": "attend.html",
+      "bytes": 144476
+    },
+    {
+      "path": "/speak",
+      "file": "speak.html",
+      "bytes": 133586
+    },
+    {
+      "path": "/sponsor",
+      "file": "sponsor.html",
+      "bytes": 170307
+    },
+    {
+      "path": "/schedule",
+      "file": "schedule.html",
+      "bytes": 96153
+    },
+    {
+      "path": "/volunteer",
+      "file": "volunteer.html",
+      "bytes": 133647
+    }
+  ],
+  "failed_assets": {},
+  "broken_links": {},
+  "query_links": [
+    "/ -> /schedule?share=41",
+    "/ -> /?utm_source=nordevcon&utm_medium=website&utm_campaign=nordevcon2025"
+  ],
+  "forms_removed": [
+    "/sponsor -> None"
+  ],
+  "scripts_removed": [
+    "/: https://challenges.cloudflare.com/turnstile/v0/api.js",
+    "/about: https://challenges.cloudflare.com/turnstile/v0/api.js",
+    "/conference: https://challenges.cloudflare.com/turnstile/v0/api.js",
+    "/attend: https://challenges.cloudflare.com/turnstile/v0/api.js",
+    "/attend: https://2026.nordevcon.com/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js",
+    "/speak: https://challenges.cloudflare.com/turnstile/v0/api.js",
+    "/sponsor: https://challenges.cloudflare.com/turnstile/v0/api.js",
+    "/sponsor: https://2026.nordevcon.com/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js",
+    "/schedule: https://challenges.cloudflare.com/turnstile/v0/api.js",
+    "/volunteer: https://challenges.cloudflare.com/turnstile/v0/api.js",
+    "/404: https://challenges.cloudflare.com/turnstile/v0/api.js"
+  ],
+  "modules_stripped_pages": [],
+  "missing_local_refs": {},
+  "asset_count": 110,
+  "total_bytes": 13297007
+}

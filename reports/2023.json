@@ -1,0 +1,326 @@
+{
+  "year": 2023,
+  "source": "https://2023.nordevcon.com",
+  "public_host": "2023.nordevcon.com",
+  "archived_at": "2026-12-17T11:38:01+00:00",
+  "pages": [
+    {
+      "path": "/",
+      "file": "index.html",
+      "bytes": 232936
+    },
+    {
+      "path": "/session/39",
+      "file": "session/39.html",
+      "bytes": 233924
+    },
+    {
+      "path": "/session/41",
+      "file": "session/41.html",
+      "bytes": 233967
+    },
+    {
+      "path": "/session/1",
+      "file": "session/1.html",
+      "bytes": 242476
+    },
+    {
+      "path": "/session/36",
+      "file": "session/36.html",
+      "bytes": 233912
+    },
+    {
+      "path": "/session/2",
+      "file": "session/2.html",
+      "bytes": 241868
+    },
+    {
+      "path": "/session/3",
+      "file": "session/3.html",
+      "bytes": 239005
+    },
+    {
+      "path": "/session/4",
+      "file": "session/4.html",
+      "bytes": 236656
+    },
+    {
+      "path": "/session/5",
+      "file": "session/5.html",
+      "bytes": 242124
+    },
+    {
+      "path": "/session/6",
+      "file": "session/6.html",
+      "bytes": 241839
+    },
+    {
+      "path": "/session/7",
+      "file": "session/7.html",
+      "bytes": 234553
+    },
+    {
+      "path": "/session/8",
+      "file": "session/8.html",
+      "bytes": 240748
+    },
+    {
+      "path": "/session/9",
+      "file": "session/9.html",
+      "bytes": 237274
+    },
+    {
+      "path": "/session/10",
+      "file": "session/10.html",
+      "bytes": 238819
+    },
+    {
+      "path": "/session/11",
+      "file": "session/11.html",
+      "bytes": 235618
+    },
+    {
+      "path": "/session/12",
+      "file": "session/12.html",
+      "bytes": 239223
+    },
+    {
+      "path": "/session/13",
+      "file": "session/13.html",
+      "bytes": 242058
+    },
+    {
+      "path": "/session/37",
+      "file": "session/37.html",
+      "bytes": 233912
+    },
+    {
+      "path": "/session/14",
+      "file": "session/14.html",
+      "bytes": 241332
+    },
+    {
+      "path": "/session/48",
+      "file": "session/48.html",
+      "bytes": 234814
+    },
+    {
+      "path": "/session/38",
+      "file": "session/38.html",
+      "bytes": 233960
+    },
+    {
+      "path": "/session/40",
+      "file": "session/40.html",
+      "bytes": 233924
+    },
+    {
+      "path": "/session/42",
+      "file": "session/42.html",
+      "bytes": 233967
+    },
+    {
+      "path": "/session/15",
+      "file": "session/15.html",
+      "bytes": 234287
+    },
+    {
+      "path": "/session/43",
+      "file": "session/43.html",
+      "bytes": 233912
+    },
+    {
+      "path": "/session/16",
+      "file": "session/16.html",
+      "bytes": 242338
+    },
+    {
+      "path": "/session/17",
+      "file": "session/17.html",
+      "bytes": 238997
+    },
+    {
+      "path": "/session/18",
+      "file": "session/18.html",
+      "bytes": 241946
+    },
+    {
+      "path": "/session/19",
+      "file": "session/19.html",
+      "bytes": 241797
+    },
+    {
+      "path": "/session/20",
+      "file": "session/20.html",
+      "bytes": 242398
+    },
+    {
+      "path": "/session/21",
+      "file": "session/21.html",
+      "bytes": 234701
+    },
+    {
+      "path": "/session/44",
+      "file": "session/44.html",
+      "bytes": 233930
+    },
+    {
+      "path": "/session/22",
+      "file": "session/22.html",
+      "bytes": 242269
+    },
+    {
+      "path": "/session/23",
+      "file": "session/23.html",
+      "bytes": 241770
+    },
+    {
+      "path": "/session/24",
+      "file": "session/24.html",
+      "bytes": 237549
+    },
+    {
+      "path": "/session/25",
+      "file": "session/25.html",
+      "bytes": 241927
+    },
+    {
+      "path": "/session/26",
+      "file": "session/26.html",
+      "bytes": 239084
+    },
+    {
+      "path": "/session/27",
+      "file": "session/27.html",
+      "bytes": 241900
+    },
+    {
+      "path": "/session/45",
+      "file": "session/45.html",
+      "bytes": 233912
+    },
+    {
+      "path": "/session/28",
+      "file": "session/28.html",
+      "bytes": 239404
+    },
+    {
+      "path": "/session/29",
+      "file": "session/29.html",
+      "bytes": 241785
+    },
+    {
+      "path": "/session/30",
+      "file": "session/30.html",
+      "bytes": 236505
+    },
+    {
+      "path": "/session/31",
+      "file": "session/31.html",
+      "bytes": 241041
+    },
+    {
+      "path": "/session/32",
+      "file": "session/32.html",
+      "bytes": 241974
+    },
+    {
+      "path": "/session/33",
+      "file": "session/33.html",
+      "bytes": 242152
+    },
+    {
+      "path": "/session/46",
+      "file": "session/46.html",
+      "bytes": 233912
+    },
+    {
+      "path": "/session/35",
+      "file": "session/35.html",
+      "bytes": 234306
+    },
+    {
+      "path": "/session/49",
+      "file": "session/49.html",
+      "bytes": 233977
+    },
+    {
+      "path": "/session/47",
+      "file": "session/47.html",
+      "bytes": 233980
+    },
+    {
+      "path": "/sponsorship",
+      "file": "sponsorship.html",
+      "bytes": 75704
+    }
+  ],
+  "failed_assets": {
+    "https://2023.nordevcon.com/img/audience.jpg": 404,
+    "https://2023.nordevcon.com/img/kings-center_3.jpg": 404,
+    "https://2023.nordevcon.com/img/kings-center_4.jpg": 404,
+    "https://2023.nordevcon.com/img/kings-center_2.jpg": 404
+  },
+  "broken_links": {
+    "/session/twitter.com/billiegeena": 404
+  },
+  "query_links": [],
+  "forms_removed": [],
+  "scripts_removed": [],
+  "modules_stripped_pages": [
+    "/",
+    "/session/39",
+    "/session/41",
+    "/session/1",
+    "/session/36",
+    "/session/2",
+    "/session/3",
+    "/session/4",
+    "/session/5",
+    "/session/6",
+    "/session/7",
+    "/session/8",
+    "/session/9",
+    "/session/10",
+    "/session/11",
+    "/session/12",
+    "/session/13",
+    "/session/37",
+    "/session/14",
+    "/session/48",
+    "/session/38",
+    "/session/40",
+    "/session/42",
+    "/session/15",
+    "/session/43",
+    "/session/16",
+    "/session/17",
+    "/session/18",
+    "/session/19",
+    "/session/20",
+    "/session/21",
+    "/session/44",
+    "/session/22",
+    "/session/23",
+    "/session/24",
+    "/session/25",
+    "/session/26",
+    "/session/27",
+    "/session/45",
+    "/session/28",
+    "/session/29",
+    "/session/30",
+    "/session/31",
+    "/session/32",
+    "/session/33",
+    "/session/46",
+    "/session/35",
+    "/session/49",
+    "/session/47",
+    "/sponsorship",
+    "/404"
+  ],
+  "missing_local_refs": {},
+  "asset_count": 54,
+  "total_bytes": 15610194
+}
