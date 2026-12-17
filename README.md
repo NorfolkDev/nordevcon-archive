@@ -7,7 +7,7 @@ Each year is a folder of plain HTML in [`sites/`](sites). CSS and JS are inlined
 | Year | Folder | Originally | Notes |
 |------|--------|------------|-------|
 | 2020 | [`sites/2020`](sites/2020) | Next.js 9 (commit `5c65c0a`) | **Rebuilt, not crawled**: the live subdomain showed the postponed 2021 holding page. Built from the final 2020 commit using Airtable data recovered from the live page, then snapshotted. All four pages, JS working. See [`rebuilds/2020`](rebuilds/2020). |
-| 2022 | [`sites/2022`](sites/2022) | Next.js 12 (`archive/2022`) | `--js strip`, same reason. `/code-of-conduct` was already returning 500 on the live site. |
+| 2022 | [`sites/2022`](sites/2022) | Next.js 12 (`archive/2022` @ `5bcf3f0`) | **Rebuilt, not crawled**: the live site's JS and `/code-of-conduct` returned HTTP 500. Built from the branch tip using Airtable data recovered from the live page, then snapshotted. All pages, JS working. See [`rebuilds/2022`](rebuilds/2022). |
 | 2023 | [`sites/2023`](sites/2023) | Remix (code **not** in nordevcon-website) | 50 pages incl. `/session/<id>`. The Remix JS can't be inlined (ES modules importing each other), so it's dropped. The pages are server-rendered and work without it. |
 | 2024 | [`sites/2024`](sites/2024) | Laravel (`archive/2024`) | Roboto restored from Google Fonts: the live font cache had gone. `/sponsorship` was already a 404 on the live site. |
 | 2025 | [`sites/2025`](sites/2025) | Laravel (`archive/2025`) | Roboto restored from Google Fonts. |
@@ -24,7 +24,7 @@ nvm use && npm install   # once
 npm run archive -- 2027 --source nordevcon.com --banner
 ```
 
-- `--source`: the host to crawl (default `<year>.nordevcon.com`), or a full URL such as `http://localhost:8790` to snapshot a local build ([example](rebuilds/2020)).
+- `--source`: the host to crawl (default `<year>.nordevcon.com`), or a full URL such as `http://localhost:8790` to snapshot a local build (see [`rebuilds/`](rebuilds)).
 - `--banner`: adds a "this is an archive" bar pinned to the bottom of the screen. Leave it off if the site already has one.
 - `--js strip`: drops all JavaScript. Use it when the site's JS is broken or not worth keeping.
 
@@ -42,7 +42,6 @@ Re-running an existing year overwrites `sites/<year>` from whatever is live at t
 
 Anything in `overrides/<year>/` is copied over the snapshot after every run. Use it for files the live site had lost but git still has. Current overrides, recovered from the `nordevcon-website` repo:
 
-- 2022: `static/images/hero-mobile.jpg`, `static/images/nordevcon-logo.png` (from `archive/2022`)
 - 2023: `img/audience.jpg`, `img/kings-center_{2,3,4}.jpg` (from `KingFruitAndHisCrabs`)
 
 ### Requirements

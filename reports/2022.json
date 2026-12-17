@@ -1,70 +1,39 @@
 {
   "year": 2022,
-  "source": "https://2022.nordevcon.com",
+  "source": "http://localhost:8792",
   "public_host": "2022.nordevcon.com",
-  "archived_at": "2026-12-17T11:38:31+00:00",
+  "archived_at": "2026-12-17T13:35:28+00:00",
   "pages": [
     {
       "path": "/",
       "file": "index.html",
-      "bytes": 168703
+      "bytes": 588781
     },
     {
       "path": "/sponsorship",
       "file": "sponsorship.html",
-      "bytes": 33440
+      "bytes": 384409
+    },
+    {
+      "path": "/code-of-conduct",
+      "file": "code-of-conduct.html",
+      "bytes": 385867
     }
   ],
   "failed_assets": {
-    "https://2022.nordevcon.com/www.yakbit.co.uk": 404,
-    "https://2022.nordevcon.com/static/images/hero-mobile.jpg": 500,
-    "https://2022.nordevcon.com/static/images/nordevcon-logo.png": 500,
-    "https://api.mapbox.com/styles/v1/mapbox/dark-v10/static/pin-l-marker+E53E3E(1.299918,52.627255)/1.299918,52.627255, 15,0,45/768x440@2x?access_token=undefined": 401
+    "http://localhost:8792/www.yakbit.co.uk": 404,
+    "http://localhost:8792/conference@norfolkdevelopers.com": 404,
+    "http://localhost:8792/contact@theharbourcentre.co.uk": 404,
+    "https://api.mapbox.com/styles/v1/mapbox/dark-v10/static/pin-l-marker+E53E3E(1.299918,52.627255)/1.299918,52.627255,%2015,0,45/768x440@2x?access_token=undefined": 401
   },
   "broken_links": {
-    "/@IamJoshuaDavies": 404,
-    "/code-of-conduct": 500
+    "/@IamJoshuaDavies": 404
   },
   "query_links": [],
   "forms_removed": [],
-  "scripts_removed": [
-    "/: /_next/static/chunks/polyfills-5cd94c89d3acac5f.js",
-    "/: /_next/static/chunks/webpack-9b312e20a4e32339.js",
-    "/: /_next/static/chunks/framework-05b5963d66ad8931.js",
-    "/: /_next/static/chunks/main-e6ae0bb0202b40c3.js",
-    "/: /_next/static/chunks/pages/_app-8558edf4792e7012.js",
-    "/: /_next/static/chunks/89-f2bf040065d1a578.js",
-    "/: /_next/static/chunks/221-cc47dc2b9627eb06.js",
-    "/: /_next/static/chunks/pages/index-aeeb23a2385324e2.js",
-    "/: /_next/static/IL7iQeG2i6LTNaKsi8Nws/_buildManifest.js",
-    "/: /_next/static/IL7iQeG2i6LTNaKsi8Nws/_ssgManifest.js",
-    "/: /_next/static/IL7iQeG2i6LTNaKsi8Nws/_middlewareManifest.js",
-    "/sponsorship: /_next/static/chunks/polyfills-5cd94c89d3acac5f.js",
-    "/sponsorship: /_next/static/chunks/webpack-9b312e20a4e32339.js",
-    "/sponsorship: /_next/static/chunks/framework-05b5963d66ad8931.js",
-    "/sponsorship: /_next/static/chunks/main-e6ae0bb0202b40c3.js",
-    "/sponsorship: /_next/static/chunks/pages/_app-8558edf4792e7012.js",
-    "/sponsorship: /_next/static/chunks/pages/sponsorship-ba9a3a551a8c20e4.js",
-    "/sponsorship: /_next/static/IL7iQeG2i6LTNaKsi8Nws/_buildManifest.js",
-    "/sponsorship: /_next/static/IL7iQeG2i6LTNaKsi8Nws/_ssgManifest.js",
-    "/sponsorship: /_next/static/IL7iQeG2i6LTNaKsi8Nws/_middlewareManifest.js",
-    "/404: /_next/static/chunks/polyfills-5cd94c89d3acac5f.js",
-    "/404: /_next/static/chunks/webpack-9b312e20a4e32339.js",
-    "/404: /_next/static/chunks/framework-05b5963d66ad8931.js",
-    "/404: /_next/static/chunks/main-e6ae0bb0202b40c3.js",
-    "/404: /_next/static/chunks/pages/_app-8558edf4792e7012.js",
-    "/404: /_next/static/chunks/pages/_error-2280fa386d040b66.js",
-    "/404: /_next/static/IL7iQeG2i6LTNaKsi8Nws/_buildManifest.js",
-    "/404: /_next/static/IL7iQeG2i6LTNaKsi8Nws/_ssgManifest.js",
-    "/404: /_next/static/IL7iQeG2i6LTNaKsi8Nws/_middlewareManifest.js"
-  ],
+  "scripts_removed": [],
   "modules_stripped_pages": [],
-  "missing_local_refs": {
-    "/code-of-conduct": [
-      "/index.html",
-      "/sponsorship.html"
-    ]
-  },
-  "asset_count": 61,
-  "total_bytes": 5333979
+  "missing_local_refs": {},
+  "asset_count": 63,
+  "total_bytes": 6848581
 }
