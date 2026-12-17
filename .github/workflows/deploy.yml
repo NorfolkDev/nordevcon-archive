@@ -1,0 +1,78 @@
+# Deploys each sites/<year> folder to its own Cloudflare Pages project
+# (nordevcon-archive-<year>). On push, only years whose files changed are deployed;
+# run it manually to deploy specific years or all of them.
+#
+# Needs repo secrets:
+#   CLOUDFLARE_API_TOKEN   token with "Account > Cloudflare Pages > Edit"
+#   CLOUDFLARE_ACCOUNT_ID
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ["sites/**"]
+  workflow_dispatch:
+    inputs:
+      years:
+        description: "Years to deploy (space-separated), or 'all'"
+        required: true
+        default: all
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      years: ${{ steps.years.outputs.years }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: years
+        env:
+          INPUT: ${{ github.event.inputs.years }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -n "$INPUT" ] && [ "$INPUT" != "all" ]; then
+            years="$INPUT"
+          elif [ -n "$INPUT" ] || ! git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
+            years=$(ls sites)   # manual "all", or first push / force-push: deploy everything
+          else
+            years=$(git diff --name-only "$BEFORE" "$GITHUB_SHA" -- sites | cut -d/ -f2 | sort -u)
+          fi
+          valid=$(for y in $years; do [[ "$y" =~ ^[0-9]{4}$ && -d "sites/$y" ]] && echo "$y"; done)
+          echo "years=$(printf '%s\n' $valid | jq -R . | jq -sc 'map(select(length > 0))')" >> "$GITHUB_OUTPUT"
+          echo "Deploying: ${valid:-nothing}"
+
+  deploy:
+    needs: plan
+    if: needs.plan.outputs.years != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        year: ${{ fromJSON(needs.plan.outputs.years) }}
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      YEAR: ${{ matrix.year }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Create Pages project if missing
+        run: |
+          if ! npx wrangler pages project list | grep -q "nordevcon-archive-$YEAR "; then
+            npx wrangler pages project create "nordevcon-archive-$YEAR" --production-branch main
+          fi
+      - name: Deploy
+        run: npx wrangler pages deploy "sites/$YEAR" --project-name "nordevcon-archive-$YEAR" --branch main

@@ -1,11 +1,11 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "archive-2020", "runtimeExecutable": "python3", "runtimeArgs": ["serve.py", "2020", "8020"], "port": 8020 },
-    { "name": "archive-2022", "runtimeExecutable": "python3", "runtimeArgs": ["serve.py", "2022", "8022"], "port": 8022 },
-    { "name": "archive-2023", "runtimeExecutable": "python3", "runtimeArgs": ["serve.py", "2023", "8023"], "port": 8023 },
-    { "name": "archive-2024", "runtimeExecutable": "python3", "runtimeArgs": ["serve.py", "2024", "8024"], "port": 8024 },
-    { "name": "archive-2025", "runtimeExecutable": "python3", "runtimeArgs": ["serve.py", "2025", "8125"], "port": 8125 },
-    { "name": "archive-2026", "runtimeExecutable": "python3", "runtimeArgs": ["serve.py", "2026", "8026"], "port": 8026 }
+    { "name": "archive-2020", "runtimeExecutable": "npx", "runtimeArgs": ["wrangler", "pages", "dev", "sites/2020", "--port", "8820"], "port": 8820 },
+    { "name": "archive-2022", "runtimeExecutable": "npx", "runtimeArgs": ["wrangler", "pages", "dev", "sites/2022", "--port", "8822"], "port": 8822 },
+    { "name": "archive-2023", "runtimeExecutable": "npx", "runtimeArgs": ["wrangler", "pages", "dev", "sites/2023", "--port", "8823"], "port": 8823 },
+    { "name": "archive-2024", "runtimeExecutable": "npx", "runtimeArgs": ["wrangler", "pages", "dev", "sites/2024", "--port", "8824"], "port": 8824 },
+    { "name": "archive-2025", "runtimeExecutable": "npx", "runtimeArgs": ["wrangler", "pages", "dev", "sites/2025", "--port", "8825"], "port": 8825 },
+    { "name": "archive-2026", "runtimeExecutable": "npx", "runtimeArgs": ["wrangler", "pages", "dev", "sites/2026", "--port", "8826"], "port": 8826 }
   ]
 }

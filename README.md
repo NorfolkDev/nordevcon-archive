@@ -20,20 +20,21 @@ Each run writes a report to [`reports/<year>.json`](reports) listing pages, fail
 Do this **before** the live site moves on. Run it against the live site while it still shows the finished conference:
 
 ```bash
-python3 archive.py 2027 --source nordevcon.com --banner
+nvm use && npm install   # once
+npm run archive -- 2027 --source nordevcon.com --banner
 ```
 
 - `--source`: the host to crawl (default `<year>.nordevcon.com`).
 - `--banner`: injects an "this is an archive" bar. Leave it off if the site already has one.
 - `--js strip`: drops all JavaScript. Use it when the site's JS is broken or not worth keeping.
 
-Then check the result:
+Then check the result with Cloudflare's own Pages server:
 
 ```bash
-python3 serve.py 2027
+npm run preview -- sites/2027
 ```
 
-That serves on http://localhost:8027 with the same `/path` → `path.html` mapping Cloudflare Pages uses. Read `reports/2027.json` (anything under `failed_assets` or `missing_local_refs` deserves a look), commit, and point `2027.nordevcon.com` at it.
+That serves on http://localhost:8788 exactly as Pages will. Read `reports/2027.json` (anything under `failed_assets` or `missing_local_refs` deserves a look), commit, and point `2027.nordevcon.com` at it.
 
 Re-running an existing year overwrites `sites/<year>` from whatever is live at that host. Once a year's old server is gone, **don't re-run it**: the committed folder is the archive.
 
@@ -47,7 +48,7 @@ Anything in `overrides/<year>/` is copied over the snapshot after every run. Use
 
 ### Requirements
 
-Python 3.9+ with SSL support and nothing else to install. (A pyenv build without OpenSSL fails with `unknown url type: https`; Homebrew's `python3` works.)
+Node 24 (`nvm use` picks it up from `.nvmrc`). [`archive.ts`](archive.ts) has no dependencies: Node runs the TypeScript directly (`node archive.ts 2027` works too). `npm install` only brings in wrangler and the type-checker (`npm run typecheck`).
 
 ## What the snapshot does
 
@@ -64,24 +65,19 @@ For each page reachable through internal links from `/`, the script:
 
 ## Hosting: Cloudflare Pages
 
-Create one Pages project per year, connected to this repo:
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) deploys each `sites/<year>` to its own Pages project, `nordevcon-archive-<year>`, creating the project on first deploy. A push to `main` deploys only the years whose files changed. Run the workflow by hand to deploy specific years, or `all`.
 
-- Build command: *(none)*
-- Build output directory: `sites/<year>`
-- Custom domain: `<year>.nordevcon.com`
+One-off setup:
 
-Pages serves `/schedule` from `schedule.html` and uses `404.html` for anything missing, so no config is needed.
+1. Add repo secrets `CLOUDFLARE_API_TOKEN` (a token with **Account → Cloudflare Pages → Edit**) and `CLOUDFLARE_ACCOUNT_ID`.
+2. Run the workflow with `all`.
+3. For each year, in the Pages project add the custom domain `<year>.nordevcon.com`. Cloudflare offers to update the existing DNS record. Accepting is the moment traffic leaves the old server.
 
-Or deploy straight from a checkout with [wrangler](https://developers.cloudflare.com/workers/wrangler/) (needs Node):
-
-```bash
-npx wrangler pages deploy sites/2026 --project-name nordevcon-2026
-```
+Pages serves `/schedule` from `schedule.html` (and redirects `/schedule.html` to `/schedule`). It uses `404.html` for anything missing, so no config is needed.
 
 ### Previewing locally
 
-`python3 serve.py <year>` needs nothing installed. If you have Node, wrangler runs Cloudflare's own Pages server locally:
-
 ```bash
-npx wrangler pages dev sites/2026
+nvm use && npm install
+npm run preview -- sites/2026        # http://localhost:8788
 ```
