@@ -56,7 +56,6 @@ const LINK_TAG = tagRe("link");
 const A_TAG = tagRe("a|area");
 const META_TAG = tagRe("meta");
 const SRC_TAG = tagRe("img|source|video|audio|input|image|use|track");
-const BODY_OPEN = tagRe("body", "i");
 const SCRIPT_EL = new RegExp(String.raw`<script\b(${ATTR}*)\s*>([\s\S]*?)</script\s*>`, "gi");
 const STYLE_EL = new RegExp(String.raw`(<style\b${ATTR}*\s*>)([\s\S]*?)(</style\s*>)`, "gi");
 const FORM_EL = new RegExp(String.raw`<form\b(${ATTR}*)\s*>[\s\S]*?</form\s*>`, "gi");
@@ -317,8 +316,10 @@ class Archiver {
     this.year = opts.year;
     this.source = opts.source ?? `${opts.year}.nordevcon.com`;
     this.publicHost = opts.publicHost ?? `${opts.year}.nordevcon.com`;
-    this.hosts = new Set([this.source.toLowerCase(), "www." + this.source.toLowerCase()]);
-    this.base = `https://${this.source}`;
+    // --source is a host (crawled over https) or a full URL, e.g. a local build at http://localhost:8790
+    this.base = (this.source.includes("://") ? this.source : `https://${this.source}`).replace(/\/+$/, "");
+    const host = new URL(this.base).host.toLowerCase();
+    this.hosts = new Set([host, "www." + host]);
     this.out = path.resolve(opts.out ?? path.join(ROOT, "sites", String(opts.year)));
     this.fetch = new Fetcher(opts.delay, opts.workers);
     this.report = {
@@ -339,7 +340,7 @@ class Archiver {
 
   // ---------- helpers ----------
   isSelf(url: string): boolean {
-    return this.hosts.has(parseUrl(url)?.hostname.toLowerCase() ?? "");
+    return this.hosts.has(parseUrl(url)?.host.toLowerCase() ?? "");
   }
 
   pageFile(p: string): string {
@@ -705,10 +706,19 @@ class Archiver {
     }
     const plain = text.replaceAll("\\/", "/").replaceAll("&amp;", "&");
     for (const m of plain.matchAll(ABS_ASSET)) found.set(m[0], m[0]);
-    for (const m of plain.matchAll(ROOT_ASSET)) found.set(m[0], urljoin(pageUrl, m[0]));
+    // Root-relative paths spotted in text/JS are guesses (often fragments joined onto a base
+    // URL at runtime): download them if they exist, but don't report the misses.
+    const guesses = new Set<string>();
+    for (const m of plain.matchAll(ROOT_ASSET)) {
+      if (found.has(m[0])) continue;
+      found.set(m[0], urljoin(pageUrl, m[0]));
+      guesses.add(defrag(urljoin(pageUrl, m[0])));
+    }
     for (const [raw, u] of found)
       if (!isHttp(u) || /^(data:|#|\/_ext\/)/.test(raw)) found.delete(raw);
+    const alreadyFailed = new Set(Object.keys(this.report.failed_assets));
     await this.ensureAssets(found.values());
+    for (const u of guesses) if (!alreadyFailed.has(u)) delete this.report.failed_assets[u];
 
     const replacements = new Map<string, string>();
     for (const [raw, u] of found) {
@@ -748,13 +758,20 @@ class Archiver {
     });
 
     text = text.replaceAll("@@NORDEVCON_HOME@@", () => "https://nordevcon.com");
-    if (this.opts.banner) text = text.replace(BODY_OPEN, (m0) => m0 + this.bannerHtml());
+    if (this.opts.banner) {
+      // Pinned to the bottom so it never covers a site's own fixed header; the spacer
+      // stops it hiding the end of the page.
+      let idx = text.toLowerCase().lastIndexOf("</body");
+      if (idx === -1) idx = text.length;
+      text = text.slice(0, idx) + this.bannerHtml() + text.slice(idx);
+    }
     return text;
   }
 
   bannerHtml(): string {
     return (
-      '<div class="archive-banner" style="position:sticky;top:0;z-index:2147483647;' +
+      '<div aria-hidden="true" style="height:48px"></div>' +
+      '<div class="archive-banner" role="note" style="position:fixed;left:0;right:0;bottom:0;z-index:2147483647;' +
       "background:#111827;color:#fff;font:600 14px/1.4 system-ui,sans-serif;" +
       'padding:10px 16px;text-align:center">' +
       `This is an archive of Nor(DEV):Con ${this.year} &mdash; thanks for visiting! ` +
@@ -846,7 +863,8 @@ class Archiver {
 // ---------- CLI ----------
 const USAGE = `usage: node archive.ts <year> [options]
 
-  --source <host>       host to crawl (default <year>.nordevcon.com)
+  --source <host|url>   host to crawl over https, or a full URL such as http://localhost:8790
+                        for a local build (default <year>.nordevcon.com)
   --public-host <host>  host the archive will live at (default <year>.nordevcon.com)
   --out <dir>           output directory (default sites/<year>)
   --banner              inject an "this is an archive" banner
