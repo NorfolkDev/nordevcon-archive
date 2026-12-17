@@ -62,9 +62,7 @@ For each page reachable through internal links from `/`, the script:
 - decodes Cloudflare email obfuscation back to `mailto:` links.
 - saves the site's 404 page as `404.html`.
 
-## Hosting
-
-### Cloudflare Pages (recommended)
+## Hosting: Cloudflare Pages
 
 Create one Pages project per year, connected to this repo:
 
@@ -72,19 +70,18 @@ Create one Pages project per year, connected to this repo:
 - Build output directory: `sites/<year>`
 - Custom domain: `<year>.nordevcon.com`
 
-Or deploy straight from a checkout:
+Pages serves `/schedule` from `schedule.html` and uses `404.html` for anything missing, so no config is needed.
+
+Or deploy straight from a checkout with [wrangler](https://developers.cloudflare.com/workers/wrangler/) (needs Node):
 
 ```bash
 npx wrangler pages deploy sites/2026 --project-name nordevcon-2026
 ```
 
-Pages serves `/schedule` from `schedule.html` and uses `404.html` automatically.
+### Previewing locally
 
-### Any Docker host (e.g. Dokploy)
-
-[`Dockerfile`](Dockerfile) builds one nginx image that serves every year, choosing the folder from the hostname. Point all the `<year>.nordevcon.com` domains at it.
+`python3 serve.py <year>` needs nothing installed. If you have Node, wrangler runs Cloudflare's own Pages server locally:
 
 ```bash
-docker build -t nordevcon-archive . && docker run -p 8080:80 nordevcon-archive
-curl -H 'Host: 2026.nordevcon.com' localhost:8080/schedule
+npx wrangler pages dev sites/2026
 ```
